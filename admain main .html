@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جامعة الغردقة - نظام الإدارة</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div id="login-screen" class="login-body">
+        <header class="login-header">
+            <div class="login-logo-container">
+                <img src="image0.gif" alt="University Logo">
+                <span>Hurghada University</span>
+                <span style="margin-right: 15px;">جامعة الغردقة</span>
+            </div>
+            <span class="arabic-title">مهارات</span>
+        </header>
+        <div class="login-container">
+            <h2>Login</h2>
+            <form id="login-form">
+                <input type="text" class="form-control" placeholder="User ID / Email" required>
+                <input type="password" class="form-control" placeholder="Password" required>
+                
+                <div class="role-selection">
+                    <label>
+                        <input type="radio" name="role" value="instructor"> Instructor
+                    </label>
+                    <label>
+                        <input type="radio" name="role" value="admin" checked> Admin
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-primary btn-login">Login</button>
+            </form>
+        </div>
+    </div>
+
+
+    <div id="app-structure" class="app-container" style="display: none;">
+        
+        <aside class="sidebar">
+            <div class="logo-container">
+                <img src="image0.gif" alt="Logo">
+                <span>Hurghada University</span>
+                <span style="margin-right: 10px;">جامعة الغردقة</span>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li data-page="dashboard" class="active"><a href="#"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li data-page="courses"><a href="#"><i class="fas fa-book"></i> Courses</a></li>
+                    <li data-page="students"><a href="#"><i class="fas fa-user-graduate"></i> Students</a></li>
+                    <li data-page="instructors"><a href="#"><i class="fas fa-chalkboard-user"></i> Instructors</a></li>
+                    <li data-page="sessions"><a href="#"><i class="fas fa-calendar-alt"></i> Sessions</a></li>
+                    <li data-page="attendance"><a href="#"><i class="fas fa-clipboard-check"></i> Attendance</a></li>
+                    <li data-page="admins"><a href="#"><i class="fas fa-user-cog"></i> Admins</a></li>
+                    <li data-page="profile"><a href="#"><i class="fas fa-user"></i> My Profile</a></li>
+                    <li data-page="logout" class="logout"><a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Log Out</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="navbar">
+                <span class="arabic-title">مهارات</span>
+            </header>
+
+            <div id="page-container">
+                </div>
+        </main>
+    </div>
+
+    <script id="dashboard-template" type="text/html">
+        <div class="page-content">
+            <h2 class="page-title">Admin Dashboard</h2>
+            
+            <h3>Quick Summary</h3>
+            <div class="quick-summary">
+                <div class="summary-card"><h3>Total Courses</h3><p>12</p></div>
+                <div class="summary-card"><h3>Active Courses</h3><p>3</p></div>
+                <div class="summary-card"><h3>Upcoming Sessions</h3><p>12</p></div>
+                <div class="summary-card"><h3>Pending Attendance</h3><p>2</p></div>
+            </div>
+
+            <div class="course-list">
+                <div class="content-card" data-color="blue">
+                    <h4>Active Courses</h4>
+                    <div class="card-details">
+                        <p><strong>Introduction to Programming using Python</strong></p>
+                        <p>Sessions: 12 | Start Date: 15 / 12 / 2025 | Location: room 46</p>
+                        <button class="btn-primary view-details-btn" data-target="course-details">View Details</button>
+                    </div>
+                </div>
+                <div class="content-card" data-color="green">
+                    <h4>Today's sessions</h4>
+                    <div class="card-details">
+                        <p><strong>Introduction to Programming using Python</strong></p>
+                        <p>Session 4 | Time: 4:00 pm | Location: room 46</p>
+                        <button class="btn-primary view-details-btn" data-target="course-details">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </script>
+
+    <script id="courses-template" type="text/html">
+        <div class="page-content">
+            <div class="content-header">
+                <h2 class="page-title">Courses</h2>
+                <button class="btn-primary" id="add-course-btn"><i class="fas fa-plus"></i> Add Course</button>
+            </div>
+
+            <div class="filter-controls">
+                <div class="search-container" style="width: 250px;">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Course Name">
+                </div>
+                <select><option>All Statuses</option></select>
+                <select><option>All Fields</option></select>
+                <div class="date-control">
+                    <input type="date">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+            </div>
+
+            <div class="course-list" style="display: block;">
+                <div class="content-card" data-color="green" style="margin-bottom: 15px;">
+                    <h4>Databases <span class="status-badge status-active">Active</span></h4>
+                    <div class="card-details">
+                        <p>Current Round: 1 | Sessions: 12 | Start Date: 16 / 12 / 2025</p>
+                        <p>Location: room 32 | Students Enrolled: 32</p>
+                        <button class="btn-primary view-details-btn" style="background-color: #ffc107;" data-target="course-details">View Details</button>
+                    </div>
+                </div>
+                <div class="content-card" data-color="yellow" style="margin-bottom: 15px;">
+                    <h4>Introduction to Programming using Python <span class="status-badge status-coming-soon">Coming Soon</span></h4>
+                    <div class="card-details">
+                        <p>Current Round: 4 | Sessions: 8 | Start Date: 1 / 1 / 2026</p>
+                        <p>Location: room 46 | Students Enrolled: 36</p>
+                        <button class="btn-primary view-details-btn" style="background-color: #ffc107;" data-target="course-details">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </script>
+
+    <script id="course-details-template" type="text/html">
+        <div class="page-content">
+            <div class="content-header">
+                <h2 class="page-title">Databases</h2>
+                <div style="float: left;">
+                    <button class="btn-primary" id="start-round-btn" style="background-color: #ffc107; color: #333;">Start a New Round</button>
+                    <button class="btn-primary edit-course-btn" style="background-color: #007bff;">Edit Course</button>
+                    <button class="btn-primary" id="delete-course-btn" style="background-color: #dc3545;">Delete Course</button>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
+                <p style="display: inline-block; margin-left: 20px;">Current Round: 1</p>
+                <span class="status-badge status-active" style="margin-left: 20px;">Active</span>
+                <p style="display: inline-block; margin-left: 20px;">Instructor: Dr. Ali</p>
+                <p style="display: inline-block; margin-left: 20px;">Sessions: 12</p>
+                <p style="display: inline-block; margin-left: 20px;">Start Date: 16 / 12 / 2025</p>
+                <p style="display: inline-block; margin-left: 20px;">Location: room 32</p>
+                <p style="display: inline-block;">Students Enrolled: 32</p>
+            </div>
+
+            <div class="tabs-container">
+                <button class="tab-button active">Students</button>
+                <button class="tab-button">Sessions</button>
+                <button class="tab-button">Materials</button>
+                <button class="tab-button">Previous Rounds</button>
+            </div>
+            
+            <div id="sessions-tab-content" class="tab-content" style="display: block;">
+                 <div class="content-header">
+                    <h4 style="color: #003366;">Completed Sessions: 4/12</h4>
+                    <button class="btn-primary add-session-in-course-btn"><i class="fas fa-plus"></i> Add Session</button>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Location</th>
+                            <th>Attendance Status</th>
+                            <th>Attendance Rate</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Intro</td>
+                            <td><span class="status-badge status-finished">Finished</span></td>
+                            <td>...</td>
+                            <td>...</td>
+                            <td>...</td>
+                            <td><span class="status-badge status-finished">Finished</span></td>
+                            <td>80%</td>
+                            <td>
+                                <button class="btn-view view-session-details-btn">View</button>
+                                <button class="btn-primary edit-session-btn" style="background-color: #ffc107;">Edit</button>
+                                <button class="btn-delete delete-session-btn">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>Advanced</td>
+                            <td><span class="status-badge status-coming-soon">Coming Soon</span></td>
+                            <td>...</td>
+                            <td>...</td>
+                            <td>...</td>
+                            <td><span class="status-badge status-need-review">Need Review</span></td>
+                            <td>N/A</td>
+                            <td>
+                                <button class="btn-view view-session-details-btn">View</button>
+                                <button class="btn-primary edit-session-btn" style="background-color: #ffc107;">Edit</button>
+                                <button class="btn-delete delete-session-btn">Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div id="materials-tab-content" class="tab-content" style="display: none;">
+                <div class="content-header">
+                    <h4 style="color: #003366;">Course Materials</h4>
+                    <button class="btn-primary" id="add-material-btn"><i class="fas fa-plus"></i> Add Material</button>
+                </div>
+                
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>File Name</th>
+                            <th>File Type</th>
+                            <th>Upload Date</th>
+                            <th>Session</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Python_Intro.pdf</td>
+                            <td>PDF</td>
+                            <td>2025-12-01</td>
+                            <td>Session 1</td>
+                            <td>
+                                <button class="btn-primary view-material-btn" style="background-color: #17a2b8;">View</button>
+                                <button class="btn-primary edit-material-btn" style="background-color: #ffc107;">Edit</button>
+                                <button class="btn-delete delete-material-btn">Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </script>
+
+    <script id="students-template" type="text/html">
+        <div class="page-content">
+            <div class="content-header">
+                <h2 class="page-title">Students</h2>
+                <button class="btn-primary" id="add-student-btn"><i class="fas fa-plus"></i> Add Student</button>
+            </div>
+            
+            <div class="filter-controls">
+                <div class="search-container" style="width: 300px;">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Student Name / ID" id="search-students">
+                </div>
+                <select id="course-filter">
+                    <option>All Courses</option>
+                    <option>Databases</option>
+                    <option>Python</option>
+                </select>
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Total Courses</th>
+                        <th>Active Courses</th>
+                        <th>Next Session</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1001</td>
+                        <td>محمد علي</td>
+                        <td>m.ali@example.com</td>
+                        <td>+2010...</td>
+                        <td>5</td>
+                        <td>2</td>
+                        <td>Python - 16/12</td>
+                        <td>
+                            <button class="btn-view view-student-details-btn">View</button>
+                            <button class="btn-delete delete-student-btn">Delete</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </script>
+    
+    <script id="instructors-template" type="text/html">
+        <div class="page-content">
+            <div class="content-header">
+                <h2 class="page-title">Instructors</h2>
+                <button class="btn-primary" id="add-instructor-btn"><i class="fas fa-plus"></i> Add Instructor</button>
+            </div>
+            
+            <div class="filter-controls">
+                <div class="search-container" style="width: 300px;">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Instructor Name / ID" id="search-instructors">
+                </div>
+                <select id="field-filter">
+                    <option>All Fields</option>
+                    <option>Programming</option>
+                    <option>Databases</option>
+                </select>
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Total Courses</th>
+                        <th>Next Session</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>I001</td>
+                        <td>أ.علي سعيد</td>
+                        <td>ali.s@hu.edu.eg</td>
+                        <td>3</td>
+                        <td>Databases - 16/12</td>
+                        <td>
+                            <button class="btn-view view-instructor-details-btn">View</button>
+                            <button class="btn-delete delete-instructor-btn">Delete</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </script>
+    
+    <script id="sessions-template" type="text/html">
+        <div class="page-content">
+            <div class="content-header">
+                <h2 class="page-title">Sessions</h2>
+                <button class="btn-primary" id="add-session-btn"><i class="fas fa-plus"></i> Add Session</button>
+            </div>
+            
+            <div class="filter-controls">
+                <div class="search-container" style="width: 300px;">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Session Name / Course">
+                </div>
+                <select>
+                    <option>All Statuses</option>
+                    <option>Coming Soon</option>
+                    <option>Finished</option>
+                </select>
+                <div class="date-control">
+                    <input type="date">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Course</th>
+                        <th>Session #</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Instructor</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Databases</td>
+                        <td>1</td>
+                        <td>2025-12-16</td>
+                        <td>10:00 AM</td>
+                        <td>أ.علي سعيد</td>
+                        <td>Room 32</td>
+                        <td><span class="status-badge status-finished">Finished</span></td>
+                        <td><button class="btn-view view-session-details-btn">Details</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </script>
+    
+    <script id="attendance-template" type="text/html">
+        <div class="page-content">
+            <h2 class="page-title">Attendance</h2>
+            
+            <div class="filter-controls" style="margin-bottom: 30px;">
+                <select style="width: 250px;">
+                    <option>Select Course</option>
+                    <option>Databases</option>
+                    <option>Python</option>
+                </select>
+                <select style="width: 250px;">
+                    <option>-- select session --</option>
+                    <option>session 1</option>
+                    <option>session 2</option>
+                </select>
+            </div>
+
+            <h3>Enrolled Students</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1001</td>
+                        <td>محمد علي</td>
+                        <td><span class="status-badge status-present">Present</span></td>
+                        <td><button class="btn-view attendance-action-btn">View Attendance</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </script>
+    
+    <script id="admins-template" type="text/html">
+        <div class="page-content">
+            <div class="content-header">
+                <h2 class="page-title">Admins</h2>
+                <button class="btn-primary" id="add-admin-btn"><i class="fas fa-plus"></i> Add Admin</button>
+            </div>
+
+            <div class="search-container" style="width: 300px; margin-bottom: 20px;">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Admin Name / ID">
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>A001</td>
+                        <td>أحمد سمير</td>
+                        <td>a.samir@hu.edu.eg</td>
+                        <td>+2012...</td>
+                        <td>
+                            <button class="btn-view view-admin-details-btn">View</button>
+                            <button class="btn-delete delete-admin-btn">Delete</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </script>
+    
+    <script id="profile-template" type="text/html">
+        <div class="page-content">
+            <h2 class="page-title">My profile</h2>
+            
+            <div class="profile-section">
+                <h3>Personal Information</h3>
+                <form id="personal-info-form"> 
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Instructor ID</label>
+                            <input type="text" value="Instructor_kd" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" value="Prof. ALI Saaid">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" value="Instructor@hu.edu.eg">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="text" value="+20 109 456 7580">
+                            <button type="submit" class="btn-primary save-changes-btn">Save Changes</button> 
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="profile-section">
+                <h3>Change Password</h3>
+                <form id="change-password-form"> 
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <input type="password" placeholder="Current Password" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <input type="password" placeholder="New Password" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" placeholder="Password Confirmation" required>
+                        <button type="submit" class="btn-primary update-password-btn">Update Password</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </script>
+
+    <div id="add-admin-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" style="float: left; font-size: 28px; font-weight: bold; cursor: pointer;">&times;</span>
+            <h3>Add Admin</h3>
+            <form id="add-admin-form">
+                <input type="text" placeholder="Admin Name" required>
+                <input type="text" placeholder="Admin ID" required>
+                <input type="email" placeholder="Admin Email" required>
+                <input type="text" placeholder="Phone Number">
+                <input type="password" placeholder="Password" required id="admin-password">
+                <input type="password" placeholder="Password Confirmation" required id="admin-password-confirm">
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-primary" style="background-color: #6c757d;">Cancel</button>
+                    <button type="submit" class="btn-primary">Add Admin</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div id="add-instructor-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" style="float: left; font-size: 28px; font-weight: bold; cursor: pointer;">&times;</span>
+            <h3>Add Instructor</h3>
+            <form id="add-instructor-form">
+                <input type="text" placeholder="Instructor Name" required>
+                <input type="text" placeholder="Instructor ID" required>
+                <input type="email" placeholder="Instructor Email" required>
+                <input type="text" placeholder="Phone Number">
+                <input type="password" placeholder="Password" required id="instructor-password">
+                <input type="password" placeholder="Password Confirmation" required id="instructor-password-confirm">
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-primary" style="background-color: #6c757d;">Cancel</button>
+                    <button type="submit" class="btn-primary">Add Instructor</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div id="add-student-modal" class="modal">
+        <div class="modal-content" style="width: 400px;">
+            <span class="close" style="float: left; font-size: 28px; font-weight: bold; cursor: pointer;">&times;</span>
+            <h3>Add Student</h3>
+            <form id="add-student-form">
+                <input type="text" placeholder="Student Name" required>
+                <input type="text" placeholder="Student ID" required>
+                <input type="email" placeholder="Student Email" required>
+                <input type="text" placeholder="Phone Number">
+                <select class="form-control"><option>-- Select Course --</option></select>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn-primary" style="background-color: #6c757d;">Cancel</button>
+                    <button type="submit" class="btn-primary">Add Student</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="add-course-modal" class="modal">
+        <div class="modal-content" style="width: 500px;">
+            <span class="close" style="float: left; font-size: 28px; font-weight: bold; cursor: pointer;">&times;</span>
+            <h3>Add Course</h3>
+            <form id="add-course-form">
+                <input type="text" placeholder="Course Name" required>
+                <textarea placeholder="Course Description" rows="3" style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 5px;"></textarea>
+                
+                <select class="form-control" required><option>-- Select Field --</option></select>
+                <select class="form-control" required><option>-- Select Instructor --</option></select>
+                <select class="form-control" required><option>Total Sessions</option></select>
+                <select class="form-control" required><option>Location</option></select>
+                
+                <label style="display: block; margin-bottom: 5px; font-weight: bold; font-size: 0.9em; text-align: right;">Start Date</label>
+                <div class="form-row" style="margin-bottom: 20px;">
+                    <input type="text" placeholder="DD" style="flex: 1;">
+                    <input type="text" placeholder="MM" style="flex: 1;">
+                    <input type="text" placeholder="YYYY" style="flex: 1;">
+                </div>
+                
+                <button type="button" class="btn-primary" style="width: 100%; background-color: #3f51b5; margin-bottom: 20px;"><i class="fas fa-upload"></i> Upload Thumbnail</button>
+
+                <div class="modal-actions" style="justify-content: flex-end;">
+                    <button type="button" class="btn-primary" style="background-color: #6c757d;">Cancel</button>
+                    <button type="submit" class="btn-primary" style="background-color: #003366;">Add Course</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div id="add-session-modal" class="modal">
+        <div class="modal-content" style="width: 450px;">
+            <span class="close" style="float: left; font-size: 28px; font-weight: bold; cursor: pointer;">&times;</span>
+            <h3>Add Session</h3>
+            <form id="add-session-form">
+                <select class="form-control" required><option>-- Select Course --</option></select>
+                <input type="text" placeholder="Session Title (e.g., Intro, Chapter 1)" required>
+                <select class="form-control" required><option>-- Select Instructor --</option></select>
+                <input type="text" placeholder="Location (e.g., Room 32)" required>
+                
+                <label style="display: block; margin-bottom: 5px; font-weight: bold; font-size: 0.9em; text-align: right;">Session Date & Time</label>
+                <div class="form-row" style="margin-bottom: 20px;">
+                    <input type="date" style="flex: 2;">
+                    <input type="time" style="flex: 1;">
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn-primary" style="background-color: #6c757d;">Cancel</button>
+                    <button type="submit" class="btn-primary">Add Session</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div id="delete-course-modal" class="modal">
+        <div class="modal-content" style="width: 350px;">
+            <h3 style="background-color: #dc3545; color: white; margin: -30px -30px 20px -30px; padding: 15px 30px; border-radius: 8px 8px 0 0; border-bottom: none;">Delete Course <span class="close" style="float: left; color: white; font-size: 20px; font-weight: bold; cursor: pointer;">&times;</span></h3>
+            <p>Are you sure you want to delete this course?</p>
+            <div class="modal-actions" style="justify-content: flex-end;">
+                <button type="button" class="btn-primary" style="background-color: #6c757d;">Cancel</button>
+                <button type="button" class="btn-primary" style="background-color: #dc3545;" id="confirm-delete-course-btn">Delete Course</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="start-round-modal" class="modal">
+        <div class="modal-content" style="width: 400px;">
+            <span class="close" style="float: left; font-size: 28px; font-weight: bold; cursor: pointer;">&times;</span>
+            <h3>Start New Round</h3>
+            <form id="start-round-form">
+                <select class="form-control" required><option>-- Select Instructor --</option></select>
+                <select class="form-control" required><option>Location</option></select>
+                
+                <label style="display: block; margin-bottom: 5px; font-weight: bold; font-size: 0.9em; text-align: right;">Start Date</label>
+                <div class="form-row" style="margin-bottom: 20px;">
+                    <input type="text" placeholder="DD" style="flex: 1;">
+                    <input type="text" placeholder="MM" style="flex: 1;">
+                    <input type="text" placeholder="YYYY" style="flex: 1;">
+                </div>
+                
+                <div class="modal-actions" style="justify-content: flex-end;">
+                    <button type="button" class="btn-primary" style="background-color: #6c757d;">Cancel</button>
+                    <button type="submit" class="btn-primary" style="background-color: #003366;">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div id="add-material-modal" class="modal">
+        <div class="modal-content" style="width: 400px;">
+            <span class="close" style="float: left; font-size: 28px; font-weight: bold; cursor: pointer;">&times;</span>
+            <h3>Add Material</h3>
+            <form id="add-material-form">
+                <div style="border: 2px dashed #ccc; padding: 30px; text-align: center; margin-bottom: 15px; cursor: pointer;">
+                    Drag or Upload file
+                </div>
+                <select class="form-control" required><option>Session 1</option><option>Session 2</option></select>
+
+                <div class="modal-actions" style="justify-content: flex-end;">
+                    <button type="button" class="btn-primary" style="background-color: #6c757d;">Cancel</button>
+                    <button type="submit" class="btn-primary" style="background-color: #003366;">Add Material</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div id="edit-material-modal" class="modal">
+        <div class="modal-content" style="width: 400px;">
+            <span class="close" style="float: left; font-size: 28px; font-weight: bold; cursor: pointer;">&times;</span>
+            <h3>Edit Material</h3>
+            <form id="edit-material-form">
+                <input type="text" placeholder="File Relation" required>
+                <select class="form-control" required><option>Session 1</option><option>Session 2</option></select>
+
+                <div class="modal-actions" style="justify-content: flex-end;">
+                    <button type="button" class="btn-primary" style="background-color: #6c757d;">Cancel</button>
+                    <button type="submit" class="btn-primary" style="background-color: #003366;">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div id="generic-delete-modal" class="modal">
+        <div class="modal-content" style="width: 350px;">
+            <h3 style="background-color: #dc3545; color: white; margin: -30px -30px 20px -30px; padding: 15px 30px; border-radius: 8px 8px 0 0; border-bottom: none;">Confirm Deletion <span class="close" style="float: left; color: white; font-size: 20px; font-weight: bold; cursor: pointer;">&times;</span></h3>
+            <p id="delete-modal-message">Are you sure you want to delete this item?</p>
+            <div class="modal-actions" style="justify-content: flex-end;">
+                <button type="button" class="btn-primary" style="background-color: #6c757d;" id="cancel-delete-btn">Cancel</button>
+                <button type="button" class="btn-primary" style="background-color: #dc3545;" id="confirm-delete-btn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
